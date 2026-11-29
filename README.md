@@ -18,6 +18,7 @@ Weekly tasks and projects from the **GDG on Campus Canadian International Colleg
 | 1 | Kickstart Your Journey of Frontend: HTML website | [session-01-html](session-01-html) | Done |
 | 2 | CSS fundamentals | [session-02-css](session-02-css) | Done |
 | 3 | CSS Grid, CryptoVault Dashboard task | [session-03-css-grid](session-03-css-grid) | Done |
+| 4 | Bootstrap: Clarity digital agency website | [Clarity-Digital-Agency](https://github.com/KhlouddAhmed/Clarity-Digital-Agency) | Done |
 
 ## Session 1: HTML Website
 
