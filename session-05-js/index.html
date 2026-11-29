@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Essay Question of JS -->
+
+<!-- 
+Q1- What is the difference between forEach and for...of? When would you use each?
+
+-forEach is an array method that takes a callback and runs it for each element.
+It only works on arrays (and a few other collections like Map/Set/NodeList),
+it cannot be stopped with break or continue, it returns undefined, and it does
+not wait for async/await inside the callback.
+
+-for...of is a language loop that works on any iterable (arrays, strings, Map,
+Set, generators). It supports break, continue and return, and await works
+properly inside it.
+
+-Use forEach for simple, synchronous work on every item of an array.
+Use for...of when you need to stop early, skip items, return from the
+enclosing function, use await in order, or loop over non-array iterables.
+
+Example:
+[1, 2, 3].forEach((n) => console.log(n));
+for (const n of [1, 2, 3]) {
+  if (n === 2) break;
+  console.log(n);
+}
+-->
+
+
+<!--  
+Q2- What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples.
+
+-Hoisting: before running code, JavaScript registers declarations at the top
+of their scope.
+- function declarations are hoisted completely (name and body), so they can be
+  called before they appear.
+- var is hoisted and initialised with undefined.
+- let and const are hoisted but NOT initialised.
+
+Temporal Dead Zone (TDZ): the period from the start of the scope until the line
+where a let/const variable is declared. Accessing the variable in this period
+throws a ReferenceError.
+
+Examples:
+console.log(a); // undefined (var is hoisted)
+var a = 5;
+
+sayHi(); // works, function declarations are hoisted
+function sayHi() { console.log("hi"); }
+
+console.log(b); // ReferenceError: Cannot access 'b' before initialization (TDZ)
+let b = 10;
+-->
+
+
+    <!--
+Q3- What are the main differences between == and === ?
+
+== is loose equality: it converts (coerces) the operands to the same type before
+comparing. === is strict equality: it compares value AND type with no
+conversion.
+
+Examples:
+5 == "5"        // true
+5 === "5"       // false
+0 == false      // true
+0 === false     // false
+null == undefined   // true
+null === undefined  // false
+
+Differences in short: == can give surprising results because of coercion, while
+=== is predictable. Best practice is to use === (and !==) by default, and use
+== only when deliberately checking for null or undefined together.
+-->
+
+    <!-- ===== Essay questions - Question 4 =====
+What's the difference between type conversion and coercion? Provide examples of each.
+
+Type conversion (explicit / type casting): the developer converts a value from
+one type to another on purpose using functions like Number(), String(),
+Boolean(), parseInt().
+
+Examples:
+Number("123")   // 123
+String(45)      // "45"
+Boolean(0)      // false
+
+Coercion (implicit): JavaScript converts the type automatically when an
+operator or comparison needs it, without us asking.
+
+Examples:
+"5" + 2    // "52" (number turned into a string)
+"5" - 2    // 3 (string turned into a number)
+if ("hello") {}  // the string is coerced to true
+1 == "1"   // true
+
+In short: conversion is done manually by the programmer, coercion is done
+automatically by the JavaScript engine.
+-->
+
+    <script src="part1.js"></script>
+    <script src="part2.js"></script>
+    <script src="codeq.js"></script>
+</body>
+
+</html>
