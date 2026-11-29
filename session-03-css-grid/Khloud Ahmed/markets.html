@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markets | CryptoVault</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/markets.css">
+</head>
+<body>
+
+  <!-- Icon sprite: drawn once, reused with <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-markets" viewBox="0 0 24 24"><polyline points="2 12 7 12 10 4 14 20 17 12 22 12"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="9.4" stroke-width="3" stroke-dasharray="2.8 3.17"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><polyline points="16 8 20 12 16 16"/><line x1="20" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 3 14.8 9 21.4 9.8 16.5 14.3 17.8 20.9 12 17.6 6.2 20.9 7.5 14.3 2.6 9.8 9.2 9"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 .8-3.2 2-4.2 0 1.8.8 2.8 1.8 2.8C11 8.5 11 5.5 12 3z"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="CryptoVault home">
+        <span class="brand-mark" aria-hidden="true">CV</span>
+        CryptoVault
+      </a>
+
+      <nav class="nav-group" aria-label="Main menu">
+        <p class="nav-label">Main menu</p>
+        <a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg> Dashboard</a>
+        <a class="nav-link" href="markets.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-markets"/></svg> Markets</a>
+        <a class="nav-link" href="wallet.html"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Wallet</a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Account">
+        <p class="nav-label">Account</p>
+        <a class="nav-link" href="settings.html"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="theme-switch">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+          <label for="theme-toggle">Light Mode</label>
+          <input class="switch" type="checkbox" id="theme-toggle" role="switch">
+        </div>
+        <a class="nav-link logout" href="signin.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg> Logout</a>
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div>
+          <h1>Markets</h1>
+          <p>Live cryptocurrency prices and market data.</p>
+        </div>
+
+        <div class="topbar-tools">
+          <form class="search" role="search" action="#">
+            <label class="sr-only" for="search">Search</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="search" name="q" placeholder="Search...">
+          </form>
+          <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="badge" aria-hidden="true">3</span>
+          </button>
+          <a class="user" href="settings.html">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span>
+              <span class="user-name">Alex Morgan</span>
+              <span class="user-role">Pro Trader</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="markets">
+
+        <!-- Market summary -->
+        <section class="market-stats" aria-label="Market summary">
+          <article class="card market-stat">
+            <p class="stat-label">Total Market Cap</p>
+            <p class="stat-value">$2.48T</p>
+            <p class="stat-note up">+2.4%</p>
+          </article>
+          <article class="card market-stat">
+            <p class="stat-label">24h Volume</p>
+            <p class="stat-value">$84.2B</p>
+            <p class="stat-note up">+5.8%</p>
+          </article>
+          <article class="card market-stat">
+            <p class="stat-label">BTC Dominance</p>
+            <p class="stat-value">52.4%</p>
+            <p class="stat-note down">-0.3%</p>
+          </article>
+          <article class="card market-stat">
+            <p class="stat-label">Active Cryptos</p>
+            <p class="stat-value">12,847</p>
+            <p class="stat-note up">+24</p>
+          </article>
+        </section>
+
+        <!-- Search + filters -->
+        <section class="toolbar" aria-label="Find coins">
+          <form class="search" role="search" action="#">
+            <label class="sr-only" for="coin-search">Search coins</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="coin-search" name="coin" placeholder="Search coins...">
+          </form>
+          <div class="chips" role="group" aria-label="Filter coins">
+            <button class="chip" type="button" aria-pressed="true">All</button>
+            <button class="chip" type="button" aria-pressed="false">Favorites</button>
+            <button class="chip" type="button" aria-pressed="false">DeFi</button>
+            <button class="chip" type="button" aria-pressed="false">NFT</button>
+            <button class="chip" type="button" aria-pressed="false">Layer 1</button>
+          </div>
+        </section>
+
+        <!-- Market table -->
+        <section class="card" aria-labelledby="prices-title">
+          <h2 class="sr-only" id="prices-title">Cryptocurrency prices</h2>
+          <div class="table-wrap">
+            <table class="market-table">
+              <caption class="sr-only">Top 10 cryptocurrencies by market cap</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-rank">#</th>
+                  <th scope="col">Coin</th>
+                  <th scope="col" class="num">Price</th>
+                  <th scope="col" class="num">24h %</th>
+                  <th scope="col" class="num col-vol">Volume</th>
+                  <th scope="col" class="num col-cap">Market Cap</th>
+                  <th scope="col" class="num"><span class="sr-only">Favorite</span></th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td class="cell-muted col-rank">1</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-btc" aria-hidden="true">₿</span>
+                    <span class="coin-names"><strong>Bitcoin</strong><span>BTC</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$43,256.00</td>
+                <td class="num up">+2.34%</td>
+                <td class="num cell-muted col-vol">$28.4B</td>
+                <td class="num cell-muted col-cap">$847.2B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="true" aria-label="Remove Bitcoin from favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">2</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-eth" aria-hidden="true">Ξ</span>
+                    <span class="coin-names"><strong>Ethereum</strong><span>ETH</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$2,284.50</td>
+                <td class="num up">+1.87%</td>
+                <td class="num cell-muted col-vol">$12.8B</td>
+                <td class="num cell-muted col-cap">$274.5B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="true" aria-label="Remove Ethereum from favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">3</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-usdt" aria-hidden="true">₮</span>
+                    <span class="coin-names"><strong>Tether</strong><span>USDT</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$1.00</td>
+                <td class="num up">+0.01%</td>
+                <td class="num cell-muted col-vol">$45.2B</td>
+                <td class="num cell-muted col-cap">$95.8B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add Tether to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">4</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-bnb" aria-hidden="true">B</span>
+                    <span class="coin-names"><strong>BNB</strong><span>BNB</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$312.45</td>
+                <td class="num down">-0.82%</td>
+                <td class="num cell-muted col-vol">$842M</td>
+                <td class="num cell-muted col-cap">$48.2B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add BNB to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">5</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-sol" aria-hidden="true">S</span>
+                    <span class="coin-names"><strong>Solana</strong><span>SOL</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$98.42</td>
+                <td class="num up">+5.67%</td>
+                <td class="num cell-muted col-vol">$2.4B</td>
+                <td class="num cell-muted col-cap">$42.8B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="true" aria-label="Remove Solana from favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">6</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-xrp" aria-hidden="true">X</span>
+                    <span class="coin-names"><strong>XRP</strong><span>XRP</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$0.62</td>
+                <td class="num down">-1.24%</td>
+                <td class="num cell-muted col-vol">$1.2B</td>
+                <td class="num cell-muted col-cap">$33.8B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add XRP to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">7</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-ada" aria-hidden="true">A</span>
+                    <span class="coin-names"><strong>Cardano</strong><span>ADA</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$0.52</td>
+                <td class="num up">+3.12%</td>
+                <td class="num cell-muted col-vol">$428M</td>
+                <td class="num cell-muted col-cap">$18.4B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add Cardano to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">8</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-doge" aria-hidden="true">Ð</span>
+                    <span class="coin-names"><strong>Dogecoin</strong><span>DOGE</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$0.082</td>
+                <td class="num up">+8.45%</td>
+                <td class="num cell-muted col-vol">$892M</td>
+                <td class="num cell-muted col-cap">$11.6B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add Dogecoin to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">9</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-dot" aria-hidden="true">●</span>
+                    <span class="coin-names"><strong>Polkadot</strong><span>DOT</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$7.45</td>
+                <td class="num up">+4.21%</td>
+                <td class="num cell-muted col-vol">$312M</td>
+                <td class="num cell-muted col-cap">$9.8B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add Polkadot to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="cell-muted col-rank">10</td>
+                <td>
+                  <div class="coin-cell">
+                    <span class="coin coin-matic" aria-hidden="true">M</span>
+                    <span class="coin-names"><strong>Polygon</strong><span>MATIC</span></span>
+                  </div>
+                </td>
+                <td class="num cell-price">$0.89</td>
+                <td class="num down">-2.15%</td>
+                <td class="num cell-muted col-vol">$524M</td>
+                <td class="num cell-muted col-cap">$8.2B</td>
+                <td class="num"><button class="star" type="button" aria-pressed="false" aria-label="Add Polygon to favorites"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Trending -->
+        <section class="card" aria-labelledby="trending-title">
+          <div class="card-head">
+            <h2 class="section-title" id="trending-title"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Trending</h2>
+          </div>
+          <ol class="trend-list">
+            <li>
+              <span class="rank" aria-hidden="true">1</span>
+              <span class="coin coin-doge" aria-hidden="true">Ð</span>
+              <div>
+                <p class="row-title">Dogecoin</p>
+                <p class="row-sub">DOGE</p>
+              </div>
+              <p class="row-end up">+8.45%</p>
+            </li>
+            <li>
+              <span class="rank" aria-hidden="true">2</span>
+              <span class="coin coin-sol" aria-hidden="true">S</span>
+              <div>
+                <p class="row-title">Solana</p>
+                <p class="row-sub">SOL</p>
+              </div>
+              <p class="row-end up">+5.67%</p>
+            </li>
+            <li>
+              <span class="rank" aria-hidden="true">3</span>
+              <span class="coin coin-dot" aria-hidden="true">●</span>
+              <div>
+                <p class="row-title">Polkadot</p>
+                <p class="row-sub">DOT</p>
+              </div>
+              <p class="row-end up">+4.21%</p>
+            </li>
+            <li>
+              <span class="rank" aria-hidden="true">4</span>
+              <span class="coin coin-ada" aria-hidden="true">A</span>
+              <div>
+                <p class="row-title">Cardano</p>
+                <p class="row-sub">ADA</p>
+              </div>
+              <p class="row-end up">+3.12%</p>
+            </li>
+            <li>
+              <span class="rank" aria-hidden="true">5</span>
+              <span class="coin coin-btc" aria-hidden="true">₿</span>
+              <div>
+                <p class="row-title">Bitcoin</p>
+                <p class="row-sub">BTC</p>
+              </div>
+              <p class="row-end up">+2.34%</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Fear & Greed -->
+        <section class="card" aria-labelledby="fg-title">
+          <div class="card-head">
+            <h2 id="fg-title">Fear &amp; Greed Index</h2>
+          </div>
+          <div class="fg" style="--value:68%" role="img" aria-label="Fear and Greed Index: 68, Greed">
+            <div class="fg-track"></div>
+            <span class="fg-knob"></span>
+          </div>
+          <p class="fg-scale" aria-hidden="true"><span>Extreme Fear</span><span>Neutral</span><span>Extreme Greed</span></p>
+          <div class="fg-result">
+            <p class="fg-value">68</p>
+            <p class="fg-label">Greed</p>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="page-footer">
+        <p>Copyright &copy; 2026 CryptoVault. Built for GDG on Campus CIC.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

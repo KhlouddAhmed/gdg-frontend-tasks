@@ -1,0 +1,447 @@
+/* =========================================================
+   CryptoVault - dashboard.css (index.html)
+   Dashboard grid and widgets: charts, gauges, stats, lists
+   ========================================================= */
+
+/* Main dashboard structure: 6 columns + named areas */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    "portfolio    portfolio    portfolio    performance performance performance"
+    "btc          btc          btc          eth         eth         eth"
+    "allocation   allocation   health       health      risk        risk"
+    "stats        stats        stats        stats       stats       stats"
+    "transactions transactions transactions movers      movers      movers"
+    "watchlist    watchlist    watchlist    watchlist   watchlist   watchlist";
+  gap: var(--gap);
+}
+
+.card-portfolio    { grid-area: portfolio; }
+.card-performance  { grid-area: performance; }
+
+.card-btc          { grid-area: btc; }
+.card-eth          { grid-area: eth; }
+
+.card-allocation   { grid-area: allocation; }
+.card-health       { grid-area: health; }
+
+.card-risk         { grid-area: risk; }
+.stats             { grid-area: stats; }
+
+.card-transactions { grid-area: transactions; }
+.card-movers       { grid-area: movers; }
+
+.card-watchlist    { grid-area: watchlist; }
+
+/* The three small cards share the same layout: title on top, content centred */
+.card-allocation,
+.card-health,
+.card-risk {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Statistics: 2 x 2 grid of cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+/* Range buttons (1D / 1W ...) */
+.range {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.range button {
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.range button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.range button[aria-pressed="true"] {
+  background: var(--grad-btn);
+  color: #fff;
+}
+
+/* Boxed version used by Gainers / Losers */
+.range.boxed {
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+/* Area chart (inline SVG) */
+.line-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--accent);
+}
+
+.grid-lines line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.days {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Bar chart */
+.card-performance {
+  display: flex;
+  flex-direction: column;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 210px;
+  margin-top: auto;
+  margin-bottom: auto;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 25%;
+  background-position: bottom;
+}
+
+.bars li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3rem;
+  height: 100%;
+}
+
+.bar-val {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 56px;
+  height: var(--h);
+  padding-bottom: 4px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--positive);
+}
+
+.bar.pos { background: var(--positive); }
+.bar.mid { background: var(--accent); }
+
+.bar.neg { background: var(--negative); }
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .bar.pos { background: color-mix(in srgb, var(--positive) 55%, transparent); }
+
+  .bar.mid { background: color-mix(in srgb, var(--accent) 65%, transparent); }
+
+  .bar.neg { background: color-mix(in srgb, var(--negative) 55%, transparent); }
+}
+
+.bar-name {
+  color: var(--text);
+  font-size: 0.62rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* Coin cards: name on the left, price + change on the right */
+.coin-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.coin-head h2 {
+  font-size: 1.25rem;
+}
+
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.change {
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--positive);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .change {
+    background: color-mix(in srgb, var(--positive) 16%, transparent);
+  }
+}
+
+/* Candles: <li> is the wick, ::after is the body */
+.candles {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 170px;
+}
+
+.candle {
+  position: relative;
+  width: 12px;
+  height: var(--h);
+  transform: translateY(var(--y));
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.candle::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  bottom: 24%;
+  left: 0;
+  right: 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.candle.up   { color: var(--positive); }
+.candle.down { color: var(--negative); }
+
+/* Asset allocation donut */
+.allocation {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.donut {
+  flex: none;
+  width: 130px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--surface) 64%, transparent 65%),
+    conic-gradient(
+      var(--accent) 0 40%,
+      var(--cyan) 40% 65%,
+      var(--positive) 65% 85%,
+      var(--warning) 85% 100%
+    );
+}
+
+.legend {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legend li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.legend .c1 { --dot: var(--accent); }
+.legend .c2 { --dot: var(--cyan); }
+
+.legend .c3 { --dot: var(--positive); }
+.legend .c4 { --dot: var(--warning); }
+
+/* Half-circle gauges: Portfolio Health and Risk Level */
+.gauge-box {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.gauge {
+  position: relative;
+  width: 160px;
+  height: 80px;
+  overflow: hidden;
+}
+
+.gauge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 270deg,
+    var(--c1),
+    var(--c2) calc(var(--value) * 0.5%),
+    var(--surface-2) calc(var(--value) * 0.5%) 50%,
+    transparent 50%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent 68%, #000 69%);
+  mask: radial-gradient(farthest-side, transparent 68%, #000 69%);
+}
+
+.gauge-health { --c1: var(--accent); --c2: var(--cyan); }
+.gauge-risk   { --c1: var(--positive); --c2: var(--warning); }
+
+.gauge-value {
+  margin-top: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.gauge-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Lists: Recent Transactions, Top Movers, Watchlist */
+.list li {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.list li:first-child {
+  padding-top: 0;
+}
+
+.list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tx     { grid-template-columns: auto minmax(0, 1fr) auto; }
+.mover  { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+
+.watch  { grid-template-columns: auto minmax(0, 1fr) auto 90px; }
+
+/* Sparklines */
+.spark {
+  width: 90px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Tablet: two columns, the three small cards wrap */
+@media (max-width: 1000px) {
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "portfolio     performance"
+      "btc           eth"
+      "allocation    allocation"
+      "health        risk"
+      "stats         stats"
+      "transactions  movers"
+      "watchlist     watchlist";
+  }
+}
+
+/* Mobile: everything in one column, same order as the reference */
+@media (max-width: 700px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "portfolio"
+      "performance"
+      "btc"
+      "eth"
+      "allocation"
+      "health"
+      "risk"
+      "stats"
+      "transactions"
+      "movers"
+      "watchlist";
+  }
+}
+
+/* Small phones: stats stack, sparklines hide */
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .watch {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .spark {
+    display: none;
+  }
+
+  .coin-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

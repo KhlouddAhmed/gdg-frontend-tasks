@@ -1,0 +1,250 @@
+/* =========================================================
+   CryptoVault - settings.css (settings.html)
+   CSS-only tabs, profile, security, notifications,
+   preferences and connected-accounts panels
+   ========================================================= */
+
+/* Compact View toggle on the Settings page */
+body:has(#compact:checked) {
+  --space: 1.1rem;
+  --gap: 0.85rem;
+  --radius: 10px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-card {
+  margin-top: var(--gap);
+}
+
+.settings-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.settings-head h2 {
+  font-size: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.setting-row label {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.panel {
+  display: none;
+  margin-top: var(--gap);
+}
+
+.settings:has(#tab-profile:checked) .panel-profile,
+.settings:has(#tab-security:checked) .panel-security,
+.settings:has(#tab-notifications:checked) .panel-notifications,
+.settings:has(#tab-preferences:checked) .panel-preferences,
+.settings:has(#tab-connected:checked) .panel-connected {
+  display: grid;
+  gap: var(--gap);
+}
+
+.panel .settings-card {
+  margin-top: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+/* Profile */
+.profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.avatar-wrap {
+  position: relative;
+  flex: none;
+}
+
+.avatar-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  font-size: 2.2rem;
+}
+
+.avatar-edit {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.avatar-edit .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pill {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Rows used by Security, Notifications and Connected */
+.setting-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.setting-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.setting-item.has-action {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.setting-item h3,
+.item-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.item-title {
+  cursor: pointer;
+}
+
+.item-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.item-sub.ok {
+  color: var(--positive);
+}
+
+.item-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.coin-mm { --c: #e2761b; }
+.coin-cb { --c: #1652f0; }
+
+.coin-bn { --c: #a8861f; }
+
+.btn-dashed {
+  width: 100%;
+  margin-top: 1rem;
+  border-style: dashed;
+}
+
+.btn-danger {
+  border-color: var(--negative);
+  background: transparent;
+  color: var(--negative);
+}
+
+.btn-danger:hover {
+  background: var(--surface-2);
+  filter: none;
+}
+
+.api-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+input[readonly] {
+  color: var(--muted);
+}
+
+.settings .actions a.btn {
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .setting-item.has-action {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .setting-item.has-action .btn {
+    grid-column: 1 / -1;
+  }
+
+  .api-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}

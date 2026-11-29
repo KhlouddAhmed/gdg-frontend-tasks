@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet | CryptoVault</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/wallet.css">
+</head>
+<body>
+
+  <!-- Icon sprite: drawn once, reused with <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-markets" viewBox="0 0 24 24"><polyline points="2 12 7 12 10 4 14 20 17 12 22 12"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="9.4" stroke-width="3" stroke-dasharray="2.8 3.17"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><polyline points="16 8 20 12 16 16"/><line x1="20" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 12 12 17 21 12"/><polyline points="3 16 12 21 21 16"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="17 3 21 7 17 11"/><line x1="21" y1="7" x2="8" y2="7"/><polyline points="7 21 3 17 7 13"/><line x1="3" y1="17" x2="16" y2="17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="CryptoVault home">
+        <span class="brand-mark" aria-hidden="true">CV</span>
+        CryptoVault
+      </a>
+
+      <nav class="nav-group" aria-label="Main menu">
+        <p class="nav-label">Main menu</p>
+        <a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg> Dashboard</a>
+        <a class="nav-link" href="markets.html"><svg class="icon" aria-hidden="true"><use href="#i-markets"/></svg> Markets</a>
+        <a class="nav-link" href="wallet.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Wallet</a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Account">
+        <p class="nav-label">Account</p>
+        <a class="nav-link" href="settings.html"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="theme-switch">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+          <label for="theme-toggle">Light Mode</label>
+          <input class="switch" type="checkbox" id="theme-toggle" role="switch">
+        </div>
+        <a class="nav-link logout" href="signin.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg> Logout</a>
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div>
+          <h1>Wallet</h1>
+          <p>Manage your crypto assets and transactions.</p>
+        </div>
+
+        <div class="topbar-tools">
+          <form class="search" role="search" action="#">
+            <label class="sr-only" for="search">Search</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="search" name="q" placeholder="Search...">
+          </form>
+          <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="badge" aria-hidden="true">3</span>
+          </button>
+          <a class="user" href="settings.html">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span>
+              <span class="user-name">Alex Morgan</span>
+              <span class="user-role">Pro Trader</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="wallet">
+
+        <!-- Balances -->
+        <section class="wallet-stats" aria-label="Balances">
+          <article class="card wstat stat-hero">
+            <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span>
+            <p class="stat-label">Total Balance</p>
+            <p class="stat-value">$84,254.32</p>
+            <p class="stat-note">+$2,847.50 (3.5%) this month</p>
+          </article>
+          <article class="card wstat">
+            <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <p class="stat-label">Staked Assets</p>
+            <p class="stat-value">$12,450.00</p>
+            <p class="stat-note up">Earning 8.2% APY</p>
+          </article>
+          <article class="card wstat">
+            <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-trend-up"/></svg></span>
+            <p class="stat-label">Total Rewards</p>
+            <p class="stat-value">$1,024.80</p>
+            <p class="stat-note up">+$45.20 this week</p>
+          </article>
+        </section>
+
+        <!-- Quick actions -->
+        <section class="quick-actions" aria-label="Quick actions">
+          <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg> Deposit</button>
+          <button class="btn btn-ghost" type="button"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg> Withdraw</button>
+          <button class="btn btn-ghost" type="button"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg> Swap</button>
+          <button class="btn btn-ghost" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Stake</button>
+        </section>
+
+        <!-- Your wallets -->
+        <section class="card" aria-labelledby="wallets-title">
+          <div class="card-head">
+            <h2 id="wallets-title">Your Wallets</h2>
+          </div>
+          <ul class="wallet-list">
+            <li class="wallet-item">
+              <span class="coin coin-btc" aria-hidden="true">₿</span>
+              <div>
+                <h3>Bitcoin</h3>
+                <code class="address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+              </div>
+              <div class="row-end">
+                <p class="row-title">0.8542 BTC</p>
+                <p class="row-sub">$36,942.50</p>
+              </div>
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Copy Bitcoin address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+            <li class="wallet-item">
+              <span class="coin coin-eth" aria-hidden="true">Ξ</span>
+              <div>
+                <h3>Ethereum</h3>
+                <code class="address">0x742d35Cc6634C0532925a3b8448c9e7595f4a1b2</code>
+              </div>
+              <div class="row-end">
+                <p class="row-title">12.45 ETH</p>
+                <p class="row-sub">$28,442.25</p>
+              </div>
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Copy Ethereum address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+            <li class="wallet-item">
+              <span class="coin coin-usdt" aria-hidden="true">₮</span>
+              <div>
+                <h3>Tether USDT</h3>
+                <code class="address">0x742d35Cc6634C0532925a3b8448c9e7595f4a1b2</code>
+              </div>
+              <div class="row-end">
+                <p class="row-title">15,000 USDT</p>
+                <p class="row-sub">$15,000.00</p>
+              </div>
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Copy Tether USDT address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+            <li class="wallet-item">
+              <span class="coin coin-sol" aria-hidden="true">S</span>
+              <div>
+                <h3>Solana</h3>
+                <code class="address">7EcDhSYGxXyscszYEp35KHN8vvw3svAuLKe9yXz2Rq4b</code>
+              </div>
+              <div class="row-end">
+                <p class="row-title">39.45 SOL</p>
+                <p class="row-sub">$3,869.57</p>
+              </div>
+              <button class="icon-btn icon-btn-sm" type="button" aria-label="Copy Solana address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Receive -->
+        <section class="card" aria-labelledby="receive-title">
+          <div class="card-head">
+            <h2 id="receive-title">Receive Bitcoin</h2>
+          </div>
+          <div class="receive">
+            <svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="Sample QR code for the Bitcoin receiving address"><path d="M0 0h7v1h-7zM8 0h5v1h-5zM14 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h2v1h-2zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h3v1h-3zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h5v1h-5zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM12 6h3v1h-3zM18 6h7v1h-7zM10 7h1v1h-1zM14 7h3v1h-3zM0 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM11 8h2v1h-2zM15 8h3v1h-3zM20 8h1v1h-1zM24 8h1v1h-1zM1 9h2v1h-2zM7 9h1v1h-1zM10 9h4v1h-4zM15 9h3v1h-3zM19 9h2v1h-2zM23 9h1v1h-1zM3 10h4v1h-4zM8 10h2v1h-2zM12 10h1v1h-1zM16 10h1v1h-1zM18 10h2v1h-2zM0 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM16 11h6v1h-6zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h2v1h-2zM15 12h3v1h-3zM19 12h1v1h-1zM21 12h3v1h-3zM1 13h1v1h-1zM5 13h3v1h-3zM9 13h3v1h-3zM14 13h2v1h-2zM19 13h2v1h-2zM22 13h2v1h-2zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h2v1h-2zM13 14h7v1h-7zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h3v1h-3zM5 15h2v1h-2zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM21 15h4v1h-4zM0 16h1v1h-1zM2 16h3v1h-3zM8 16h7v1h-7zM18 16h1v1h-1zM20 16h5v1h-5zM8 17h3v1h-3zM17 17h2v1h-2zM20 17h1v1h-1zM23 17h1v1h-1zM0 18h7v1h-7zM14 18h5v1h-5zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM12 19h1v1h-1zM16 19h2v1h-2zM22 19h3v1h-3zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h3v1h-3zM15 20h1v1h-1zM18 20h2v1h-2zM22 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM10 22h5v1h-5zM16 22h1v1h-1zM18 22h2v1h-2zM21 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h4v1h-4zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h8v1h-8zM19 24h2v1h-2zM22 24h3v1h-3z" fill="#111"/></svg>
+            <code class="address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+            <div class="receive-actions">
+              <button class="btn btn-ghost btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
+              <button class="btn btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staking -->
+        <section class="card" aria-labelledby="staking-title">
+          <div class="card-head">
+            <h2 id="staking-title">Staking Opportunities</h2>
+          </div>
+          <div class="stake-grid">
+            <article class="stake-card">
+              <div class="stake-head">
+                <span class="coin coin-eth" aria-hidden="true">Ξ</span>
+                <div>
+                  <h3>Ethereum 2.0</h3>
+                  <p class="apy up">5.2% APY</p>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Staked</dt><dd>4.5 ETH</dd></div>
+                <div><dt>Rewards</dt><dd>0.234 ETH</dd></div>
+              </dl>
+              <button class="btn btn-outline" type="button">Manage Stake</button>
+            </article>
+            <article class="stake-card">
+              <div class="stake-head">
+                <span class="coin coin-sol" aria-hidden="true">S</span>
+                <div>
+                  <h3>Solana</h3>
+                  <p class="apy up">7.8% APY</p>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Staked</dt><dd>25 SOL</dd></div>
+                <div><dt>Rewards</dt><dd>1.95 SOL</dd></div>
+              </dl>
+              <button class="btn btn-outline" type="button">Manage Stake</button>
+            </article>
+            <article class="stake-card">
+              <div class="stake-head">
+                <span class="coin coin-ada" aria-hidden="true">A</span>
+                <div>
+                  <h3>Cardano</h3>
+                  <p class="apy up">4.5% APY</p>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Staked</dt><dd>5,000 ADA</dd></div>
+                <div><dt>Rewards</dt><dd>225 ADA</dd></div>
+              </dl>
+              <button class="btn btn-outline" type="button">Manage Stake</button>
+            </article>
+            <article class="stake-card">
+              <div class="stake-head">
+                <span class="coin coin-dot" aria-hidden="true">●</span>
+                <div>
+                  <h3>Polkadot</h3>
+                  <p class="apy up">12.5% APY</p>
+                </div>
+              </div>
+              <dl class="kv">
+                <div><dt>Staked</dt><dd>150 DOT</dd></div>
+                <div><dt>Rewards</dt><dd>18.75 DOT</dd></div>
+              </dl>
+              <button class="btn btn-outline" type="button">Manage Stake</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="card" aria-labelledby="history-title">
+          <div class="card-head">
+            <h2 id="history-title">Transaction History</h2>
+          </div>
+          <ul class="history-list">
+            <li>
+              <span class="tx-icon up" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+              <div>
+                <p class="row-title">Deposit BTC</p>
+                <p class="row-sub">Today, 2:45 PM</p>
+              </div>
+              <div class="row-end">
+                <p class="up">+0.0567 BTC</p>
+                <p class="status">Completed</p>
+              </div>
+            </li>
+            <li>
+              <span class="tx-icon down" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up"/></svg></span>
+              <div>
+                <p class="row-title">Withdraw ETH</p>
+                <p class="row-sub">Yesterday, 11:20 AM</p>
+              </div>
+              <div class="row-end">
+                <p class="down">-0.805 ETH</p>
+                <p class="status">Completed</p>
+              </div>
+            </li>
+            <li>
+              <span class="tx-icon down" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+              <div>
+                <p class="row-title">Stake SOL</p>
+                <p class="row-sub">Dec 28, 4:15 PM</p>
+              </div>
+              <div class="row-end">
+                <p class="down">-25.00 SOL</p>
+                <p class="status pending">Pending</p>
+              </div>
+            </li>
+            <li>
+              <span class="tx-icon up" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+              <div>
+                <p class="row-title">Staking Reward</p>
+                <p class="row-sub">Dec 27, 9:30 AM</p>
+              </div>
+              <div class="row-end">
+                <p class="up">+0.012 ETH</p>
+                <p class="status">Completed</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer class="page-footer">
+        <p>Copyright &copy; 2026 CryptoVault. Built for GDG on Campus CIC.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

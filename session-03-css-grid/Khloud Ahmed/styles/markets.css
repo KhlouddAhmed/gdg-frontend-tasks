@@ -1,0 +1,262 @@
+/* =========================================================
+   CryptoVault - markets.css (markets.html)
+   Summary cards, search + filters, market table,
+   trending list and the Fear & Greed gauge
+   ========================================================= */
+
+.markets {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Summary cards */
+.market-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.market-stat .stat-value {
+  font-size: 1.6rem;
+}
+
+/* Search + filter chips */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toolbar .search {
+  flex: 1 1 260px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--grad-btn);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Market table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.market-table th {
+  padding: 0 0.85rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.market-table td {
+  padding: 1rem 0.85rem;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.market-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.market-table .num {
+  text-align: right;
+}
+
+.cell-price {
+  font-weight: 700;
+}
+
+.cell-muted {
+  color: var(--muted);
+}
+
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.coin-names strong,
+.coin-names span {
+  display: block;
+  line-height: 1.35;
+}
+
+.coin-names strong {
+  font-weight: 600;
+}
+
+.coin-names span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.star:hover {
+  background: var(--surface-2);
+  color: var(--warning);
+}
+
+.star[aria-pressed="true"] {
+  color: var(--warning);
+}
+
+.star[aria-pressed="true"] .icon {
+  fill: currentColor;
+}
+
+.star .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Trending */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-title .icon {
+  color: var(--warning);
+}
+
+.trend-list li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.trend-list li:first-child {
+  padding-top: 0;
+}
+
+.trend-list li:last-child {
+  padding-bottom: 0;
+}
+
+/* Fear & Greed index */
+.fg {
+  position: relative;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.fg-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--negative), var(--warning), var(--positive));
+}
+
+.fg-knob {
+  position: absolute;
+  top: 50%;
+  left: var(--value);
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.fg-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.fg-result {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.fg-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.fg-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .market-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .col-vol,
+  .col-cap {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .market-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col-rank {
+    display: none;
+  }
+
+  .market-table th,
+  .market-table td {
+    padding-inline: 0.5rem;
+  }
+
+  .fg-scale {
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,181 @@
+/* =========================================================
+   CryptoVault - auth.css (signin.html and signup.html)
+   Split layout, form, social buttons, validation styles
+   ========================================================= */
+
+.auth {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+}
+
+.auth-brand {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--grad-hero);
+  color: #fff;
+  text-align: center;
+}
+
+.auth-brand .brand-mark {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 1.6rem;
+}
+
+.auth-brand h1 {
+  font-size: 2.25rem;
+}
+
+.auth-brand p {
+  max-width: 34ch;
+}
+
+.auth-points {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.auth-main {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 2rem 1.25rem;
+}
+
+.theme-corner {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form h2 {
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.auth-form > p {
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.auth-tabs .tab {
+  text-align: center;
+}
+
+.auth-form .field {
+  gap: 0.4rem;
+}
+
+.auth-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-form input::placeholder {
+  color: var(--muted);
+}
+
+.auth-form input:invalid:not(:placeholder-shown) {
+  border-color: var(--negative);
+}
+
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: var(--border);
+}
+
+.social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.auth-switch {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Sidebar becomes a top navigation bar */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-brand {
+    min-height: 0;
+    padding: 2rem 1.25rem;
+  }
+
+  .auth-points {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .social {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

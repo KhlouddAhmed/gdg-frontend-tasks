@@ -1,155 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Settings | CryptoVault</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | CryptoVault</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/settings.css">
 </head>
-
 <body>
-    <div class="app">
 
-        <!-- sidebar -->
-        <aside class="sidebar">
-            <a class="brand" href="index.html" aria-label="CryptoVault home">
-                <span class="brand-mark" aria-hidden="true">CV</span>
-                CryptoVault
-            </a>
+  <!-- Icon sprite: drawn once, reused with <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-markets" viewBox="0 0 24 24"><polyline points="2 12 7 12 10 4 14 20 17 12 22 12"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="9.4" stroke-width="3" stroke-dasharray="2.8 3.17"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><polyline points="16 8 20 12 16 16"/><line x1="20" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="17 3 21 7 17 11"/><line x1="21" y1="7" x2="8" y2="7"/><polyline points="7 21 3 17 7 13"/><line x1="3" y1="17" x2="16" y2="17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 12 12 17 21 12"/><polyline points="3 16 12 21 21 16"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6.5C16 5 14.3 4.5 12 4.5c-3 0-5 1.5-5 3.5 0 5 10 2.5 10 8 0 2-2 3.5-5 3.5-2.5 0-4.3-.8-5.3-2.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><line x1="13" y1="7" x2="17" y2="11"/></symbol>
+  </svg>
 
-            <nav class="nav-group" aria-label="Main menu">
-                <p class="nav-label">Main menu</p>
-                <a class="nav-link" href="index.html">Dashboard</a>
-                <a class="nav-link" href="#">Markets</a>
-                <a class="nav-link" href="#">Wallet</a>
-            </nav>
+  <div class="app">
 
-            <nav class="nav-group" aria-label="Account">
-                <p class="nav-label">Account</p>
-                <a class="nav-link" href="settings.html" aria-current="page">Settings</a>
-            </nav>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="CryptoVault home">
+        <span class="brand-mark" aria-hidden="true">CV</span>
+        CryptoVault
+      </a>
 
-            <div class="sidebar-footer">
-                <div class="theme-switch">
-                    <label for="theme-toggle">Light mode</label>
-                    <input class="switch" type="checkbox" id="theme-toggle" role="switch">
-                </div>
-                <a class="nav-link logout" href="signin.html"><span class="nav-icon" aria-hidden="true">⎋</span>
-                    Logout</a>
-            </div>
-        </aside>
+      <nav class="nav-group" aria-label="Main menu">
+        <p class="nav-label">Main menu</p>
+        <a class="nav-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg> Dashboard</a>
+        <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-markets"/></svg> Markets</a>
+        <a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> Wallet</a>
+      </nav>
 
-        <div class="content">
+      <nav class="nav-group" aria-label="Account">
+        <p class="nav-label">Account</p>
+        <a class="nav-link" href="settings.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg> Settings</a>
+      </nav>
 
-            <!-- nav -->
-            <header class="topbar">
-                <div>
-                    <h1>Settings</h1>
-                    <p>Manage your account preferences and security.</p>
-                </div>
-
-                <div class="topbar-tools">
-                    <form class="search" role="search" action="#">
-                        <label class="sr-only" for="search">Search</label>
-                        <input type="search" id="search" name="q" placeholder="Search...">
-                    </form>
-                    <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
-                        <span aria-hidden="true">🔔</span>
-                        <span class="badge" aria-hidden="true">3</span>
-                    </button>
-                    <a class="user" href="settings.html">
-                        <span class="avatar" aria-hidden="true">AM</span>
-                        <span>
-                            <span class="user-name">Alex Morgan</span>
-                            <span class="user-role">Pro Trader</span>
-                        </span>
-                    </a>
-                </div>
-            </header>
-
-            <main>
-                <!-- settings tabs -->
-                <nav aria-label="Settings sections">
-                    <ul class="tabs">
-                        <li><a class="tab" href="#">Profile</a></li>
-                        <li><a class="tab" href="#">Security</a></li>
-                        <li><a class="tab" href="#">Notifications</a></li>
-                        <li><a class="tab" href="settings.html" aria-current="page">Preferences</a></li>
-                        <li><a class="tab" href="#">Connected</a></li>
-                    </ul>
-                </nav>
-
-                <section class="card settings-card">
-                    <div class="settings-head">
-                        <h2>Display Preferences</h2>
-                        <p class="muted">Customize how the app looks and behaves.</p>
-                    </div>
-
-                    <form action="#" method="get">
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="currency">Currency</label>
-                                <select id="currency" name="currency">
-                                    <option value="usd" selected>USD - US Dollar</option>
-                                    <option value="eur">EUR - Euro</option>
-                                    <option value="gbp">GBP - British Pound</option>
-                                    <option value="egp">EGP - Egyptian Pound</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="language">Language</label>
-                                <select id="language" name="language">
-                                    <option value="en" selected>English</option>
-                                    <option value="ar">Arabic</option>
-                                    <option value="fr">French</option>
-                                    <option value="de">German</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="timezone">Timezone</label>
-                                <select id="timezone" name="timezone">
-                                    <option value="et" selected>Eastern Time (ET)</option>
-                                    <option value="pt">Pacific Time (PT)</option>
-                                    <option value="gmt">Greenwich Mean Time (GMT)</option>
-                                    <option value="eet">Eastern European Time (EET)</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label for="date-format">Date Format</label>
-                                <select id="date-format" name="date_format">
-                                    <option value="mdy" selected>MM/DD/YYYY</option>
-                                    <option value="dmy">DD/MM/YYYY</option>
-                                    <option value="ymd">YYYY-MM-DD</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="setting-row">
-                            <div>
-                                <label for="compact">Compact View</label>
-                                <p class="muted" id="compact-desc">Show more data with smaller elements.</p>
-                            </div>
-                            <input class="switch" type="checkbox" id="compact" name="compact" role="switch"
-                                aria-describedby="compact-desc">
-                        </div>
-
-                        <div class="actions">
-                            <button class="btn" type="submit">Save Preferences</button>
-                            <button class="btn btn-ghost" type="reset">Reset to Default</button>
-                        </div>
-                    </form>
-                </section>
-            </main>
-
-            <footer class="page-footer">
-                <p>&copy; 2026 CryptoVault. Practice layout, sample data only.</p>
-            </footer>
+      <div class="sidebar-footer">
+        <div class="theme-switch">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+          <label for="theme-toggle">Light Mode</label>
+          <input class="switch" type="checkbox" id="theme-toggle" role="switch">
         </div>
-    </div>
-</body>
+        <a class="nav-link logout" href="signin.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg> Logout</a>
+      </div>
+    </aside>
 
+    <div class="content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div>
+          <h1>Settings</h1>
+          <p>Manage your account preferences and security.</p>
+        </div>
+
+        <div class="topbar-tools">
+          <form class="search" role="search" action="#">
+            <label class="sr-only" for="search">Search</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="search" name="q" placeholder="Search...">
+          </form>
+          <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="badge" aria-hidden="true">3</span>
+          </button>
+          <a class="user" href="settings.html">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span>
+              <span class="user-name">Alex Morgan</span>
+              <span class="user-role">Pro Trader</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="settings">
+
+        <!-- Settings tabs: radio buttons + labels, switched with CSS only -->
+        <div class="tabs" role="radiogroup" aria-label="Settings sections">
+          <input class="tab-radio sr-only" type="radio" name="settings-tab" id="tab-profile">
+          <label class="tab" for="tab-profile">Profile</label>
+
+          <input class="tab-radio sr-only" type="radio" name="settings-tab" id="tab-security">
+          <label class="tab" for="tab-security">Security</label>
+
+          <input class="tab-radio sr-only" type="radio" name="settings-tab" id="tab-notifications">
+          <label class="tab" for="tab-notifications">Notifications</label>
+
+          <input class="tab-radio sr-only" type="radio" name="settings-tab" id="tab-preferences" checked>
+          <label class="tab" for="tab-preferences">Preferences</label>
+
+          <input class="tab-radio sr-only" type="radio" name="settings-tab" id="tab-connected">
+          <label class="tab" for="tab-connected">Connected</label>
+        </div>
+
+        <!-- Profile -->
+        <section class="panel panel-profile" aria-labelledby="profile-title">
+          <div class="card settings-card">
+            <h2 class="sr-only" id="profile-title">Profile</h2>
+
+            <div class="profile-head">
+              <div class="avatar-wrap">
+                <span class="avatar avatar-lg" aria-hidden="true">AM</span>
+                <button class="icon-btn avatar-edit" type="button" aria-label="Change profile photo">
+                  <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+                </button>
+              </div>
+              <div>
+                <p class="profile-name">Alex Morgan</p>
+                <p class="muted">alex.morgan@email.com</p>
+                <p class="pill">Pro Trader</p>
+              </div>
+            </div>
+
+            <form action="#" method="get">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="first-name">First Name</label>
+                  <input type="text" id="first-name" name="first_name" value="Alex" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                  <label for="last-name">Last Name</label>
+                  <input type="text" id="last-name" name="last_name" value="Morgan" autocomplete="family-name" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" value="alex.morgan@email.com" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567" autocomplete="tel">
+                </div>
+                <div class="field field-wide">
+                  <label for="bio">Bio</label>
+                  <input type="text" id="bio" name="bio" value="Crypto enthusiast and day trader since 2017" maxlength="120">
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn" type="submit">Save Changes</button>
+                <button class="btn btn-ghost" type="reset">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Security -->
+        <section class="panel panel-security" aria-labelledby="security-title">
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2 id="security-title">Security Settings</h2>
+              <p class="muted">Manage your account security and authentication methods.</p>
+            </div>
+
+            <ul class="setting-list">
+              <li class="setting-item has-action">
+                <span class="item-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+                <div>
+                  <h3>Password</h3>
+                  <p class="item-sub ok">Last changed 30 days ago</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button">Change Password</button>
+              </li>
+              <li class="setting-item has-action">
+                <span class="item-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+                <div>
+                  <h3>Two-Factor Authentication</h3>
+                  <p class="item-sub ok">Enabled via Authenticator App</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button">Manage</button>
+              </li>
+              <li class="setting-item has-action">
+                <span class="item-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h3>Biometric Login</h3>
+                  <p class="item-sub">Not configured</p>
+                </div>
+                <button class="btn btn-sm" type="button">Enable</button>
+              </li>
+              <li class="setting-item has-action">
+                <span class="item-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+                <div>
+                  <h3>Active Sessions</h3>
+                  <p class="item-sub ok">3 devices currently logged in</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button">View All</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2>Danger Zone</h2>
+              <p class="muted">Irreversible actions for your account.</p>
+            </div>
+            <div class="actions">
+              <button class="btn btn-danger" type="button">Delete Account</button>
+              <button class="btn btn-danger" type="button">Export All Data</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="panel panel-notifications" aria-labelledby="notifications-title">
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2 id="notifications-title">Notification Preferences</h2>
+              <p class="muted">Choose how you want to receive updates.</p>
+            </div>
+
+            <ul class="setting-list">
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-price">Price Alerts</label>
+                  <p class="item-sub" id="n-price-desc">Get notified when prices hit your targets</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-price" name="price_alerts" role="switch" aria-describedby="n-price-desc" checked>
+              </li>
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-tx">Transaction Updates</label>
+                  <p class="item-sub" id="n-tx-desc">Receive alerts for deposits, withdrawals, and trades</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-tx" name="transaction_updates" role="switch" aria-describedby="n-tx-desc" checked>
+              </li>
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-security">Security Alerts</label>
+                  <p class="item-sub" id="n-security-desc">Important security notifications and login alerts</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-security" name="security_alerts" role="switch" aria-describedby="n-security-desc" checked>
+              </li>
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-marketing">Marketing Emails</label>
+                  <p class="item-sub" id="n-marketing-desc">News, updates, and promotional offers</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-marketing" name="marketing_emails" role="switch" aria-describedby="n-marketing-desc">
+              </li>
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-weekly">Weekly Report</label>
+                  <p class="item-sub" id="n-weekly-desc">Portfolio performance summary every week</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-weekly" name="weekly_report" role="switch" aria-describedby="n-weekly-desc" checked>
+              </li>
+              <li class="setting-item">
+                <div>
+                  <label class="item-title" for="n-push">Push Notifications</label>
+                  <p class="item-sub" id="n-push-desc">Enable browser push notifications</p>
+                </div>
+                <input class="switch" type="checkbox" id="n-push" name="push_notifications" role="switch" aria-describedby="n-push-desc">
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Preferences -->
+        <section class="panel panel-preferences" aria-labelledby="preferences-title">
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2 id="preferences-title">Display Preferences</h2>
+              <p class="muted">Customize how the app looks and behaves.</p>
+            </div>
+
+            <form action="#" method="get">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="currency">Currency</label>
+                  <select id="currency" name="currency">
+                    <option value="usd" selected>USD - US Dollar</option>
+                    <option value="eur">EUR - Euro</option>
+                    <option value="gbp">GBP - British Pound</option>
+                    <option value="egp">EGP - Egyptian Pound</option>
+                    <option value="jpy">JPY - Japanese Yen</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="language">Language</label>
+                  <select id="language" name="language">
+                    <option value="en" selected>English</option>
+                    <option value="ar">Arabic</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="timezone">Timezone</label>
+                  <select id="timezone" name="timezone">
+                    <option value="et" selected>Eastern Time (ET)</option>
+                    <option value="pt">Pacific Time (PT)</option>
+                    <option value="utc">UTC</option>
+                    <option value="gmt">Greenwich Mean Time (GMT)</option>
+                    <option value="eet">Eastern European Time (EET)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="date-format">Date Format</label>
+                  <select id="date-format" name="date_format">
+                    <option value="mdy" selected>MM/DD/YYYY</option>
+                    <option value="dmy">DD/MM/YYYY</option>
+                    <option value="ymd">YYYY-MM-DD</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <label for="compact">Compact View</label>
+                  <p class="muted" id="compact-desc">Show more data with smaller elements.</p>
+                </div>
+                <input class="switch" type="checkbox" id="compact" name="compact" role="switch" aria-describedby="compact-desc">
+              </div>
+
+              <div class="actions">
+                <button class="btn" type="submit">Save Preferences</button>
+                <button class="btn btn-ghost" type="reset">Reset to Default</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Connected -->
+        <section class="panel panel-connected" aria-labelledby="connected-title">
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2 id="connected-title">Connected Exchanges</h2>
+              <p class="muted">Link your exchange accounts for seamless trading.</p>
+            </div>
+
+            <ul class="setting-list">
+              <li class="setting-item has-action">
+                <span class="coin coin-mm" aria-hidden="true">M</span>
+                <div>
+                  <h3>MetaMask</h3>
+                  <p class="item-sub ok">Connected &bull; 0x742d...5f83</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button">Disconnect</button>
+              </li>
+              <li class="setting-item has-action">
+                <span class="coin coin-cb" aria-hidden="true">C</span>
+                <div>
+                  <h3>Coinbase</h3>
+                  <p class="item-sub ok">Connected &bull; alex.m@email.com</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button">Disconnect</button>
+              </li>
+              <li class="setting-item has-action">
+                <span class="coin coin-bn" aria-hidden="true">B</span>
+                <div>
+                  <h3>Binance</h3>
+                  <p class="item-sub">Not connected</p>
+                </div>
+                <button class="btn btn-sm" type="button">Connect</button>
+              </li>
+            </ul>
+
+            <button class="btn btn-ghost btn-dashed" type="button">+ Add Exchange</button>
+          </div>
+
+          <div class="card settings-card">
+            <div class="settings-head">
+              <h2>API Keys</h2>
+              <p class="muted">Manage your API access for third-party integrations.</p>
+            </div>
+
+            <div class="api-row">
+              <div class="field">
+                <label for="api-key">API Key</label>
+                <input type="text" id="api-key" name="api_key" value="cv_live_a1b2c3d4e5f6g7h8i9j0" readonly>
+              </div>
+              <button class="btn btn-ghost" type="button">Regenerate Key</button>
+            </div>
+
+            <div class="actions">
+              <a class="btn btn-ghost" href="#">View Documentation</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="page-footer">
+        <p>Copyright &copy; 2026 CryptoVault. Built for GDG on Campus CIC.</p>
+      </footer>
+    </div>
+  </div>
+</body>
 </html>
