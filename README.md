@@ -20,6 +20,8 @@ Weekly tasks and projects from the **GDG on Campus Canadian International Colleg
 | 3 | CSS Grid, CryptoVault Dashboard task | [session-03-css-grid](session-03-css-grid) | Done |
 | 4 | Bootstrap: Clarity digital agency website | [Clarity-Digital-Agency](https://github.com/KhlouddAhmed/Clarity-Digital-Agency) | Done |
 | 5 | JavaScript Essentials | [session-05-js](session-05-js) | Done |
+| 5 | Dom, Events & Javascript Forms | [Quote-Generator](https://github.com/KhlouddAhmed/Quote-Generator) | Done |
+| 7 | Mastering JavaScript API Calls | [Gear-Finder](https://github.com/KhlouddAhmed/Gear-Finder) | Done |
 
 ## Session 1: HTML Website
 
@@ -39,7 +41,35 @@ A responsive landing page for a student event ("Build Night"), built with HTML a
 - **Profile card**: a CSS Grid layout (image on the left, text on the right) that turns into a single centered column on phones.
 - **Contact form**: styled inputs, labels, and a focus state.
 - **Responsive design**: layout changes using Flexbox wrapping and a media query for small screens.
+## Session 3: CSS Grid (CryptoVault Dashboard)
 
+A responsive crypto dashboard built with HTML5 and CSS3 only:
+
+- **Pages**: a dashboard (`index.html`) and a settings page (`settings.html`) sharing one stylesheet.
+- **Layout**: CSS Grid for the main structure and Flexbox for the components.
+- **Theme**: a "Midnight + Electric Violet" palette with dark and light modes.
+
+## Session 4: Bootstrap (Clarity Digital Agency)
+
+A responsive one-page digital agency website built with Bootstrap 5:
+
+- **Layout**: Bootstrap's grid and components, with custom styling in a separate CSS file.
+- **Interactivity**: Bootstrap's CDN bundle only, with no custom JavaScript.
+
+## Session 5: JavaScript Essentials
+
+Practice exercises on JavaScript basics, including arrays, objects, and destructuring.
+
+## Session 6: DOM, Events & Forms (Quote Generator)
+
+A small interactive app that shows quotes, using DOM manipulation and event handling.
+
+## Session 7: JavaScript API Calls (Gear Finder)
+
+A web page that loads product data from the [DummyJSON](https://dummyjson.com) API:
+
+- **Data**: fetched with `fetch` and `async/await`.
+- **Display**: results are added to the page with JavaScript.
 
 ## Technologies
 
