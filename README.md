@@ -20,8 +20,9 @@ Weekly tasks and projects from the **GDG on Campus Canadian International Colleg
 | 3 | CSS Grid, CryptoVault Dashboard task | [session-03-css-grid](session-03-css-grid) | Done |
 | 4 | Bootstrap: Clarity digital agency website | [Clarity-Digital-Agency](https://github.com/KhlouddAhmed/Clarity-Digital-Agency) | Done |
 | 5 | JavaScript Essentials | [session-05-js](session-05-js) | Done |
-| 5 | Dom, Events & Javascript Forms | [Quote-Generator](https://github.com/KhlouddAhmed/Quote-Generator) | Done |
+| 6 | Dom, Events & Javascript Forms | [Quote-Generator](https://github.com/KhlouddAhmed/Quote-Generator) | Done |
 | 7 | Mastering JavaScript API Calls | [Gear-Finder](https://github.com/KhlouddAhmed/Gear-Finder) | Done |
+| 8 | JavaScript BOM & GitHub Essentials | [Gear-Finder](https://github.com/KhlouddAhmed/Gear-Finder) | Done |
 
 ## Session 1: HTML Website
 
